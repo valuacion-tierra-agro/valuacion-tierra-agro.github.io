@@ -245,6 +245,20 @@ h2 {
   font-weight: 600;
 }
 
+/* Flechita que despliega las subpestañas plegadas (Histórico › «Cuánto baja el riesgo») */
+.subpestana-flecha {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font: inherit;
+  font-size: 1.25rem;
+  padding: 0 0.75rem;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.subpestana-flecha[aria-expanded="true"] { transform: scaleX(-1); }
+.subpestana-flecha:focus-visible { outline: 2px solid var(--color-acento); outline-offset: -2px; }
+
 /* Secciones 2, 3 y 4 (precios, valor de la tierra y costo de oportunidad) */
 .sec-cuadro > * + * {
   margin-top: 1.5rem;

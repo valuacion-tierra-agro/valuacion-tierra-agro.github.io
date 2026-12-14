@@ -1145,7 +1145,7 @@
     base().vaciar(nodos.cobertura);
   }
 
-  var seccion = { id: "riesgo", titulo: resumido() ? "Cuánto baja el riesgo" : "Riesgo e hipótesis", grupo: "historico", montar: montar, actualizar: actualizar, limpiar: limpiar };
+  var seccion = { id: "riesgo", titulo: resumido() ? "Cuánto baja el riesgo" : "Riesgo e hipótesis", grupo: "historico", plegada: true, montar: montar, actualizar: actualizar, limpiar: limpiar };
 
   var api = {
     armarVista: armarVista,

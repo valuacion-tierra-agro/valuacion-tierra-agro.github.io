@@ -1160,6 +1160,13 @@
       seccion.nodoPestana = g.nodoPestana;
       seccion.nodoSubPestana = el("a", { "class": "subpestana", href: "#" + seccion.id }, seccion.titulo);
       var subnavegacion = doc.getElementById("subnavegacion");
+      // Subpestañas `plegada`: quedan escondidas detrás de una flechita al final de las visibles; la flechita las muestra u oculta.
+      if (seccion.plegada && !g.nodoFlecha) {
+        g.desplegado = false;
+        g.nodoFlecha = el("button", { type: "button", "class": "subpestana subpestana-flecha", "aria-expanded": "false", "aria-label": "Mostrar más pestañas", title: "Mostrar más pestañas" }, "›");
+        g.nodoFlecha.addEventListener("click", function () { g.desplegado = !g.desplegado; mostrarSeccion(); });
+        if (subnavegacion) subnavegacion.appendChild(g.nodoFlecha);
+      }
       if (subnavegacion) subnavegacion.appendChild(seccion.nodoSubPestana);
     } else {
       seccion.nodoPestana = crearPestana("#" + seccion.id, seccion.titulo, seccion.icono, "pestana", seccion.rotulo);
@@ -1212,7 +1219,15 @@
       s.nodoSeccion.hidden = s !== elegida;
       s.nodoPestana.removeAttribute("aria-current");
       if (s.nodoSubPestana) {
-        s.nodoSubPestana.hidden = !(elegida && elegida.grupo === s.grupo);
+        var g = app.grupos[s.grupo];
+        // Si se entra directo a una subpestaña plegada (por el link), se despliega para que se vea dónde se está.
+        if (s.plegada && s === elegida && g) g.desplegado = true;
+        s.nodoSubPestana.hidden = !(elegida && elegida.grupo === s.grupo) || !!(s.plegada && !(g && g.desplegado));
+        if (g && g.nodoFlecha) {
+          g.nodoFlecha.setAttribute("aria-expanded", g.desplegado ? "true" : "false");
+          g.nodoFlecha.setAttribute("aria-label", g.desplegado ? "Ocultar pestañas" : "Mostrar más pestañas");
+          g.nodoFlecha.setAttribute("title", g.desplegado ? "Ocultar pestañas" : "Mostrar más pestañas");
+        }
         if (s === elegida) s.nodoSubPestana.setAttribute("aria-current", "page");
         else s.nodoSubPestana.removeAttribute("aria-current");
       }
