@@ -638,6 +638,9 @@
     var el = a.el;
     var datos = raiz.TESIS_DATOS;
     nodos = { selectores: {}, casosListos: false, acordeones: {} };
+    var contenedorSeccion = contenedor;
+    // Bloque «Metodología» (js/metodologia.js): cinco desplegables al final de la sección.
+    var montarMetodologia = function () { if (raiz.TESIS_METODOLOGIA_UI) raiz.TESIS_METODOLOGIA_UI.montar(contenedorSeccion); };
     nodos.volver = el("p", { "class": "df-volver" }, el("a", { href: "#campana" }, "← Volver a cargar mis datos"));
     nodos.volver.hidden = a.cargado;
     contenedor.appendChild(nodos.volver);
@@ -658,6 +661,7 @@
       var calculo = plegable("estadistica", "Cómo se calcula y qué límites tiene");
       calculo.appendChild(pintarFormulas(datos));
       calculo.appendChild(pintarLimites());
+      montarMetodologia();
       return;
     }
     contenedor.appendChild(el("p", { "class": "df-intro" },
@@ -726,6 +730,7 @@
     contenedor.appendChild(pintarFormulas(datos));
     contenedor.appendChild(pintarLimites());
     contenedor.appendChild(pintarArchivos(datos));
+    montarMetodologia();
   }
 
   // Ni el control ni los casos dependen de «Mi campo»: se pintan una sola vez y los filtros

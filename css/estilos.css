@@ -4135,3 +4135,25 @@ html {
   margin: 0 0 1rem;
   color: var(--color-texto-suave);
 }
+
+/* Metodología (js/metodologia.js): desplegables con gráficos y tablas de la tesis */
+.met-grafico { width: 100%; margin: 0.5rem 0 0.75rem; }
+.met-titulos { margin: 0 0 0.75rem; }
+.met-titulo-linea { margin: 0.25rem 0 0.5rem; font-weight: 700; color: var(--color-texto-suave); }
+.met-titulo-linea.met-activa { color: var(--color-texto); }
+.met-titulos .met-titulo-linea { padding-left: 0.6rem; border-left: 3px solid transparent; }
+.met-titulos .met-titulo-linea.met-activa { border-left-color: var(--color-acento); }
+.met-titulos .met-titulo-linea:not(.met-activa) { font-weight: 400; }
+.met-selector { margin: 0 0 0.5rem; }
+.met-selector .sc-chip { min-height: 2.25rem; }
+.met-nota { margin: 0.5rem 0 0; font-size: 0.8rem; color: var(--color-texto-suave); }
+.met-linea { margin: 0.5rem 0 0; font-family: ui-monospace, Consolas, monospace; font-size: 0.9rem; }
+.met-tabla { margin: 0.5rem 0 0.75rem; }
+.met-tabla > tbody > tr > td { white-space: nowrap; }
+.met-total > th, .met-total > td { font-weight: 700; }
+.met-atenuada > th, .met-atenuada > td { color: var(--color-texto-suave); opacity: 0.65; font-style: italic; }
+.met-mediana > th, .met-mediana > td { font-weight: 700; border-top: 2px solid var(--color-borde-fuerte); }
+.met-mediana > td:nth-child(8) { color: var(--color-acento-claro); background-color: var(--color-superficie-2); }
+/* Los cinco desplegables van adentro de «Metodología»: un tono más claro para que se distingan del de afuera */
+.met-grupo-cuerpo > .df-acordeon { background-color: var(--color-superficie-2); }
+.met-grupo-cuerpo > .df-acordeon:first-child { margin-top: 0; }
