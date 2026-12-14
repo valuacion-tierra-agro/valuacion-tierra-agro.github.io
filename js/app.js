@@ -1256,15 +1256,32 @@
   // Al seguir un enlace que cambia de sección («Cambiarla en Mi campo», un enlace del texto, atrás/adelante) el
   // enlace queda en una sección oculta y el foco se perdería en <body>: se lo manda al título de la sección que
   // se ve. Si el foco está en una pestaña (la navegación) se deja ahí: quien navega con el teclado no pierde su lugar.
+  // Al pasar a otra sección (una pestaña, un enlace, atrás/adelante) la página vuelve arriba de todo: si no, la nueva sección
+  // se abría con el scroll que había dejado la anterior (por ejemplo, al fondo de «Simulá tu campaña»).
+  function visibleAhora() {
+    var v = app.secciones.filter(function (s) { return s.nodoSeccion && !s.nodoSeccion.hidden && !s.dentroDe; })[0];
+    return v ? v.id : null;
+  }
+  function subirArriba() {
+    var visual = raiz.TESIS_VISUAL;
+    try {
+      if (visual && typeof visual.fijarScroll === "function") visual.fijarScroll(0);
+      else if (typeof raiz.scrollTo === "function") raiz.scrollTo(0, 0);
+    } catch (e) { /* sin scroll */ }
+  }
+
   function alCambiarElHash() {
+    var antes = visibleAhora();
     mostrarSeccion();
+    var otraSeccion = visibleAhora() !== antes;
+    if (otraSeccion) subirArriba();
     var doc = raiz.document;
     var activo = doc && doc.activeElement;
     var barras = [doc && doc.getElementById("navegacion"), doc && doc.getElementById("subnavegacion")];
     for (var n = activo; n; n = n.parentNode) if (barras.indexOf(n) >= 0) return;
     var visible = app.secciones.filter(function (s) { return s.nodoSeccion && !s.nodoSeccion.hidden; })[0];
     var titulo = visible && visible.nodoSeccion.firstChild;
-    if (titulo && typeof titulo.focus === "function") titulo.focus({ preventScroll: false });
+    if (titulo && typeof titulo.focus === "function") titulo.focus({ preventScroll: otraSeccion });
   }
 
   function arrancar() {
